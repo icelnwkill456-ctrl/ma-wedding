@@ -195,6 +195,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
     }
 
     .hero-text {
@@ -361,14 +362,15 @@
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
+      object-position: center 20%;
       border-radius: 14px;
       border: 1px solid var(--border);
       cursor: pointer;
+      transition: transform 0.2s ease;
     }
 
-    .gallery-grid img:first-child {
-      grid-column: span 2;
-      aspect-ratio: 16 / 10;
+    .gallery-grid img:active {
+      transform: scale(0.98);
     }
 
     /* Lightbox */
@@ -384,7 +386,7 @@
     }
 
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 85vh; border-radius: 12px; }
+    .lightbox img { max-width: 100%; max-height: 85vh; border-radius: 12px; background: #fff; }
 
     /* --- หน้า 4: Location & Gift --- */
     .info-card {
@@ -422,25 +424,62 @@
       font-family: 'Prompt', sans-serif;
     }
 
-    .outline-btn.secondary {
-      background: var(--accent-light);
-      color: var(--accent-dark);
+    .gift-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .gift-tab-btn {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .gift-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .bank-box {
       background: var(--accent-light);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px 14px;
       margin-top: 12px;
       border: 1px dashed var(--accent);
+      display: none;
     }
 
-    .acc-number {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--accent-dark);
-      margin: 6px 0;
+    .bank-box.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .qr-img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin: 10px auto 6px;
+      display: block;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .qr-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
     /* --- หน้า 5: RSVP & Wishes --- */
@@ -552,9 +591,9 @@
       </div>
     </div>
 
-    <!-- เพลงประกอบ -->
-    <audio id="bgMusic" loop preload="none">
-      <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_d1718ab41b.mp3" type="audio/mpeg">
+    <!-- เพลงประกอบ (เล่นวนซ้ำจากไฟล์ destiny.mp3 ในโฟลเดอร์เดียวกัน) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="destiny.mp3" type="audio/mpeg" />
     </audio>
 
     <!-- ================= หน้า 1: หน้าแรก (HOME) ================= -->
@@ -580,8 +619,7 @@
       </div>
 
       <div class="hero-frame">
-        <!-- เปลี่ยนเป็นรูปคู่บ่าวสาวจริงได้ตรงนี้ -->
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="M & A Wedding" />
+        <img src="pre1.jpg" alt="M & A Wedding" onclick="openLightbox(this.src)" style="cursor:pointer;" />
       </div>
 
       <div class="hero-text">
@@ -603,7 +641,7 @@
       </div>
 
       <button type="button" class="cta-rsvp-btn" onclick="switchPage('rsvp')" data-i18n="goRsvpBtn">
-        ตอบรับการเข้าร่วมงาน  →
+        ตอบรับการเข้าร่วมงาน (RSVP) →
       </button>
     </section>
 
@@ -655,11 +693,10 @@
       </div>
 
       <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Photo 1" onclick="openLightbox(this.src)">
-        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Photo 2" onclick="openLightbox(this.src)">
-        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Photo 3" onclick="openLightbox(this.src)">
-        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" alt="Photo 4" onclick="openLightbox(this.src)">
-        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Photo 5" onclick="openLightbox(this.src)">
+        <img src="pre1.jpg" alt="Pre-wedding 1" onclick="openLightbox(this.src)">
+        <img src="pre2.jpg" alt="Pre-wedding 2" onclick="openLightbox(this.src)">
+        <img src="pre3.jpg" alt="Pre-wedding 3" onclick="openLightbox(this.src)">
+        <img src="pre5.jpg" alt="Pre-wedding 4" onclick="openLightbox(this.src)">
       </div>
     </section>
 
@@ -670,7 +707,7 @@
         <h2 class="section-title" data-i18n="locTitle">แผนที่สถานที่จัดงาน</h2>
       </div>
 
-      <!-- สถานที่ 1: พิธีเช้า (ที่แต่งงาน) -->
+      <!-- สถานที่ 1: พิธีเช้า -->
       <div class="info-card">
         <span class="loc-badge" data-i18n="loc1Badge">พิธีช่วงเช้า (06.00 น. - 08.09 น.)</span>
         <div style="font-weight: 600; font-size: 15.5px;" data-i18n="loc1Name">บ้านเจ้าสาว (พิธีสงฆ์และแห่ขันหมาก)</div>
@@ -694,19 +731,36 @@
         </a>
       </div>
 
-      <!-- ซองออนไลน์ -->
+      <!-- ซองออนไลน์ (QR Code) -->
       <div class="info-card">
         <div class="section-tag">E-GIFT / มอบของขวัญออนไลน์</div>
         <div style="font-size: 13px; color: var(--text-muted);" data-i18n="giftDesc">
-          สำหรับท่านที่ไม่สะดวกเดินทาง สามารถร่วมแสดงความยินดีผ่านบัญชีด้านล่างได้ครับ/ค่ะ
+          สำหรับท่านที่ไม่สะดวกเดินทาง สามารถร่วมแสดงความยินดีผ่าน QR Code ด้านล่างได้ครับ/ค่ะ
         </div>
-        <div class="bank-box">
-          <div style="font-size: 13px; font-weight: 500;" data-i18n="bankName">ธนาคารกสิกรไทย (KBANK)</div>
-          <div class="acc-number" id="accNum">XXX-X-XXXXX-X</div>
-          <div style="font-size: 13px; margin-bottom: 4px;" data-i18n="accName">ชื่อบัญชี: น.ส. พรไพลิน ชมทรัพย์</div>
-          <button type="button" class="outline-btn secondary" onclick="copyAccount()" id="copyBtn" data-i18n="copyBtn">
-            คัดลอกเลขบัญชี
+
+        <div class="gift-tabs">
+          <button type="button" class="gift-tab-btn active" id="tab-bride" onclick="switchGiftTab('bride')" data-i18n="giftTabBride">
+            บัญชีเจ้าสาว (หมิว)
           </button>
+          <button type="button" class="gift-tab-btn" id="tab-groom" onclick="switchGiftTab('groom')" data-i18n="giftTabGroom">
+            บัญชีเจ้าบ่าว (อุ้ม)
+          </button>
+        </div>
+
+        <!-- QR เจ้าสาว -->
+        <div class="bank-box active" id="gift-bride">
+          <div style="font-size: 13.5px; font-weight: 600; color: var(--accent-dark);" data-i18n="bankNameBride">ธนาคารกสิกรไทย (K+ / PromptPay)</div>
+          <div style="font-size: 13px; margin-top: 2px;" data-i18n="accNameBride">ชื่อบัญชี: น.ส. พรไพลิน ชมทรัพย์</div>
+          <img class="qr-img" src="QR แฟนอุ้ม.jpg" alt="QR Code พรไพลิน ชมทรัพย์" onclick="openLightbox(this.src)">
+          <div class="qr-hint" data-i18n="qrHint">แตะที่รูป QR Code เพื่อขยายขนาด</div>
+        </div>
+
+        <!-- QR เจ้าบ่าว -->
+        <div class="bank-box" id="gift-groom">
+          <div style="font-size: 13.5px; font-weight: 600; color: var(--accent-dark);" data-i18n="bankNameGroom">ธนาคารทีทีบี (ttb / PromptPay)</div>
+          <div style="font-size: 13px; margin-top: 2px;" data-i18n="accNameGroom">ชื่อบัญชี: นาย อัฐศราวุฒิ สายศิริ</div>
+          <img class="qr-img" src="QR อุ้ม.jpg" alt="QR Code อัฐศราวุฒิ สายศิริ" onclick="openLightbox(this.src)">
+          <div class="qr-hint" data-i18n="qrHint">แตะที่รูป QR Code เพื่อขยายขนาด</div>
         </div>
       </div>
     </section>
@@ -802,7 +856,7 @@
     </nav>
   </div>
 
-  <!-- หน้าต่างขยายรูปแกลเลอรี -->
+  <!-- หน้าต่างขยายรูปแกลเลอรี & QR Code -->
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightboxImg" src="" alt="Preview" />
   </div>
@@ -847,10 +901,14 @@
         loc2Name: 'โรงเรียนวัดหลักสี่ราษฎร์สโมสร',
         loc2Addr: 'ร่วมรับประทานอาหาร (โต๊ะจีน) อ.บ้านแพ้ว จ.สมุทรสาคร',
         loc2Btn: '📍 เปิดแผนที่สถานที่งานกินเลี้ยง',
-        giftDesc: 'สำหรับท่านที่ไม่สะดวกเดินทาง สามารถร่วมแสดงความยินดีผ่านบัญชีด้านล่างได้ครับ/ค่ะ',
-        bankName: 'ธนาคารกสิกรไทย (KBANK)',
-        accName: 'ชื่อบัญชี: น.ส. พรไพลิน ชมทรัพย์',
-        copyBtn: 'คัดลอกเลขบัญชี', copiedBtn: 'คัดลอกเรียบร้อยแล้ว ✓',
+        giftDesc: 'สำหรับท่านที่ไม่สะดวกเดินทาง สามารถร่วมแสดงความยินดีผ่าน QR Code ด้านล่างได้ครับ/ค่ะ',
+        giftTabBride: 'บัญชีเจ้าสาว (หมิว)',
+        giftTabGroom: 'บัญชีเจ้าบ่าว (อุ้ม)',
+        bankNameBride: 'ธนาคารกสิกรไทย (K+ / PromptPay)',
+        accNameBride: 'ชื่อบัญชี: น.ส. พรไพลิน ชมทรัพย์',
+        bankNameGroom: 'ธนาคารทีทีบี (ttb / PromptPay)',
+        accNameGroom: 'ชื่อบัญชี: นาย อัฐศราวุฒิ สายศิริ',
+        qrHint: 'แตะที่รูป QR Code เพื่อขยายขนาด',
         rsvpHeading: 'ตอบรับเข้าร่วมงาน & อวยพร',
         nameLabel: 'ชื่อ - นามสกุล', namePlaceholder: 'กรอกชื่อของท่าน',
         sideLabel: 'ท่านเป็นแขกฝ่ายใด', brideSide: 'ฝ่ายเจ้าสาว (หมิว)', groomSide: 'ฝ่ายเจ้าบ่าว (อุ้ม)',
@@ -892,10 +950,14 @@
         loc2Name: 'Wat Lak Si Rat Samoson School',
         loc2Addr: 'Chinese Banquet Reception, Ban Phaeo, Samut Sakhon',
         loc2Btn: '📍 Open Reception Venue Map',
-        giftDesc: 'If you are unable to attend in person, you may send your blessings digitally.',
-        bankName: 'Kasikornbank (KBANK)',
-        accName: 'Account Name: Pornpailin Chomsub',
-        copyBtn: 'Copy Account Number', copiedBtn: 'Copied to Clipboard ✓',
+        giftDesc: 'If you are unable to attend in person, you may send your blessings via QR Code below.',
+        giftTabBride: "Bride's QR (Mew)",
+        giftTabGroom: "Groom's QR (Aum)",
+        bankNameBride: 'Kasikornbank (K+ / PromptPay)',
+        accNameBride: 'Account Name: Pornpailin Chomsub',
+        bankNameGroom: 'ttb (PromptPay)',
+        accNameGroom: 'Account Name: Atsarawut Saisiri',
+        qrHint: 'Tap the QR Code to enlarge',
         rsvpHeading: 'RSVP & Wedding Wishes',
         nameLabel: 'Full Name', namePlaceholder: 'Enter your name',
         sideLabel: 'Guest of', brideSide: "Bride's Guest (Mew)", groomSide: "Groom's Guest (Aum)",
@@ -919,6 +981,13 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function switchGiftTab(who) {
+      document.getElementById('tab-bride').classList.toggle('active', who === 'bride');
+      document.getElementById('tab-groom').classList.toggle('active', who === 'groom');
+      document.getElementById('gift-bride').classList.toggle('active', who === 'bride');
+      document.getElementById('gift-groom').classList.toggle('active', who === 'groom');
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -935,24 +1004,35 @@
       document.getElementById('musicText').textContent = isPlaying ? translations[lang].musicOn : translations[lang].musicOff;
     }
 
-    function toggleMusic() {
-      const audio = document.getElementById('bgMusic');
+    function syncMusicUi(playing) {
+      isPlaying = playing;
       const btn = document.getElementById('musicToggle');
       const txt = document.getElementById('musicText');
+      btn.classList.toggle('playing', playing);
+      txt.textContent = playing ? translations[currentLang].musicOn : translations[currentLang].musicOff;
+    }
 
-      if (isPlaying) {
-        audio.pause();
-        isPlaying = false;
-        btn.classList.remove('playing');
-        txt.textContent = translations[currentLang].musicOff;
-      } else {
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+
+      if (audio.paused) {
+        audio.volume = 0.8;
         audio.play().then(() => {
-          isPlaying = true;
-          btn.classList.add('playing');
-          txt.textContent = translations[currentLang].musicOn;
+          syncMusicUi(true);
         }).catch(() => {});
+      } else {
+        audio.pause();
+        syncMusicUi(false);
       }
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+      audio.addEventListener('play', () => syncMusicUi(true));
+      audio.addEventListener('pause', () => syncMusicUi(false));
+    });
 
     function updateCountdown() {
       const now = Date.now();
@@ -973,14 +1053,6 @@
     function openLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('open');
-    }
-
-    function copyAccount() {
-      const num = document.getElementById('accNum').textContent.replace(/-/g, '');
-      navigator.clipboard.writeText(num);
-      const btn = document.getElementById('copyBtn');
-      btn.textContent = translations[currentLang].copiedBtn;
-      setTimeout(() => { btn.textContent = translations[currentLang].copyBtn; }, 2500);
     }
 
     setLanguage('th');
